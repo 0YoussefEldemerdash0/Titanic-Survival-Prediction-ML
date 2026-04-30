@@ -22,7 +22,7 @@ def master_preprocessing(df, scaler=None, is_train=True):
     title_mapping = {"Mr": 1, "Miss": 2, "Mrs": 3, "Master": 4, "Elite": 5}
     df['Title'] = df['Title'].map(title_mapping).fillna(0)
 
-    # Impute Age بناءً على متوسط اللقب (Leader)
+    # Impute Age 
     # df['Age'] = df['Age'].fillna(df['Age'].mean()) (Hamza)
     df["Age"] = df.groupby("Title")["Age"].transform(lambda x: x.fillna(x.median()))
 
